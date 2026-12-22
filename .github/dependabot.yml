@@ -3,13 +3,14 @@
 
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: "/"
-    schedule: { interval: weekly }
-    cooldown: { default-days: 15 }
-
   - package-ecosystem: github-actions
     directory: "/"
     schedule: { interval: weekly }
     cooldown: { default-days: 15 }
     groups: { github-actions: { patterns: ["*"] } }
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 15 }
+    groups: { dev-dep: { dependency-type: development } }
